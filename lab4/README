@@ -1,0 +1,42 @@
+RSA encryption
+==============
+
+Lab work 4 "Development of software tools for information encryption",
+course "Information Security in Computer Systems", Igor Sikorsky KPI.
+
+Author: Dimitriy Tkach, group KV-41.
+
+The program implements both RSA examples from the lab manual.
+
+Example 1:
+  p and q are entered by the user and checked for primality.
+  n = p * q, d is a random number coprime with (p-1) * (q-1),
+  e is found from (e * d) mod ((p-1) * (q-1)) = 1.
+  Public key is {e, n}, private key is {d, n}.
+  The message is split into blocks M(i) < n, encrypted as
+  C(i) = M(i)^e mod n and decrypted as M(i) = C(i)^d mod n.
+
+Example 2:
+  p = 3, q = 11, n = 33, d = 3, e = 7.
+  Message "CAB" = 3 1 2 is encrypted to 9 1 29 and decrypted back.
+
+All numbers are 64-bit, so p * q must be less than 2^63.
+
+Building
+--------
+
+Any C99 compiler will do. With gcc:
+
+  gcc -std=c99 -Wall -O2 -o rsa rsa.c
+
+Running
+-------
+
+  ./rsa
+
+On Windows run rsa.exe. Choose 1 or 2 in the menu, 0 exits.
+For example 1 enter two primes and the message, for example:
+
+  p = 1000000007
+  q = 998244353
+  Message: Hello, RSA!

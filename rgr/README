@@ -1,0 +1,42 @@
+PassGuard
+=========
+
+Password protection system. Calculation-and-graphic work, variant 19,
+course "Information Security in Computer Systems", Igor Sikorsky KPI.
+
+Author: Dimitriy Tkach, group KV-41.
+
+The work researches the tools and methods used to crack operating-system
+password protection and implements the matching countermeasures:
+
+  - password strength analysis (character classes, entropy, estimated
+    brute-force time) and a complexity policy;
+  - a check against a list of common passwords;
+  - storage as a salted hash iterated 100000 times with SHA-256, which
+    slows down offline brute force and defeats rainbow tables;
+  - account lockout after three failed login attempts.
+
+SHA-256 is implemented from scratch, with no external libraries.
+
+Building
+--------
+
+Any C99 compiler. With gcc:
+
+  gcc -std=c99 -Wall -O2 -o passguard passguard.c -lm
+
+On Windows the output is passguard.exe.
+
+Running
+-------
+
+  ./passguard
+
+Menu:
+
+  1 - analyze a password
+  2 - register a user (applies the policy, stores a salted hash)
+  3 - log in (verifies the password, locks after 3 failures)
+  0 - exit
+
+User records are kept in passwd.dat next to the program.
